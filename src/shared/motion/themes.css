@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Effect colours per design (from the CampusNexus logo: navy, sky blue, orange → amber).
+   Each design's Shell sets its theme class on the page wrapper; motion.css reads these.
+   ========================================================================== */
+
+/* Design A — Bright Bridge (light) and Design C (light, with B's dark sections) */
+.fx-theme-a,
+.fx-theme-c {
+  --fx-accent: #ff7a1a;
+  /* shimmer band: warm, not white — white text vanishes on the light page */
+  --fx-sweep: #ffd36b;
+  --fx-sweep-soft: rgba(255, 196, 77, 0.75);
+  --fx-metal: linear-gradient(177deg, #ffd27a 0%, #ffb020 22%, #ff7a1a 44%, #c2410c 54%, #ff8a1a 68%, #ffc560 100%);
+  --fx-metal-light: linear-gradient(177deg, #ffe2a6 0%, #ffc04a 24%, #ff8f2a 44%, #d9560f 55%, #ffa03a 68%, #ffd58a 100%);
+  --fx-metal-shadow: rgba(194, 65, 12, 0.22);
+  --fx-metal-ink: linear-gradient(177deg, #3b6fd8 0%, #1e4fb8 30%, #0b2a6f 52%, #1e4fb8 72%, #3b6fd8 100%);
+  --fx-glow: rgba(34, 184, 240, 0.25);
+  --fx-dot: rgba(11, 42, 111, 0.12);
+  --fx-beam: rgba(34, 184, 240, 0.9);
+  --fx-line: #22b8f0;
+  --fx-node: #ffb020;
+  --fx-particle: rgba(255, 255, 255, 0.85);
+  --fx-particle-glow: rgba(34, 184, 240, 0.7);
+  --fx-lift-shadow: rgba(30, 111, 224, 0.28);
+  --fx-border: linear-gradient(135deg, rgba(34, 184, 240, 0.9), rgba(255, 176, 32, 0.35), rgba(255, 122, 26, 0.9));
+  --fx-muted: rgba(11, 27, 58, 0.75);
+  --fx-progress-off: #cbd5e1;
+}
+
+/* Design B — Launchpad (dark navy space) */
+.fx-theme-b {
+  --fx-accent: #ffb020;
+  --fx-metal: linear-gradient(177deg, #c9f0ff 0%, #6fd3ff 22%, #22b8f0 42%, #1e6fe0 54%, #7cc8ff 68%, #ffd27a 100%);
+  --fx-metal-light: linear-gradient(177deg, #e3f7ff 0%, #8fdcff 22%, #3cc2f5 42%, #1e6fe0 55%, #ffb020 75%, #ffe0a0 100%);
+  --fx-metal-shadow: rgba(30, 111, 224, 0.35);
+  --fx-metal-ink: linear-gradient(177deg, #ffffff 0%, #e2e8f0 30%, #94a3b8 52%, #cbd5e1 70%, #ffffff 100%);
+  --fx-glow: rgba(30, 111, 224, 0.32);
+  --fx-dot: rgba(148, 197, 255, 0.14);
+  --fx-beam: rgba(255, 176, 32, 0.9);
+  --fx-line: #22b8f0;
+  --fx-node: #ffb020;
+  --fx-particle: rgba(255, 255, 255, 0.9);
+  --fx-particle-glow: rgba(34, 184, 240, 0.8);
+  --fx-lift-shadow: rgba(34, 184, 240, 0.35);
+  --fx-border: linear-gradient(135deg, rgba(34, 184, 240, 0.9), rgba(30, 111, 224, 0.25), rgba(255, 176, 32, 0.9));
+  --fx-muted: rgba(226, 232, 240, 0.75);
+  --fx-progress-off: rgba(255, 255, 255, 0.18);
+}

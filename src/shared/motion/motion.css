@@ -1,0 +1,345 @@
+/* ==========================================================================
+   Shared motion & text-lighting effects (all three designs).
+   Colours come from CSS variables set by each design's theme class in
+   ./themes.css (fx-theme-d1 / fx-theme-d2 / fx-theme-d3) on the Shell wrapper.
+   Every animation is disabled for visitors who prefer reduced motion.
+   ========================================================================== */
+
+/* ---------- 1. Metallic text with a moving light sweep ------------------- */
+.fx-metal,
+.fx-metal-light {
+  background-image:
+    linear-gradient(115deg, transparent 34%, var(--fx-sweep-soft, rgba(255, 255, 255, 0.7)) 44%, var(--fx-sweep, #fff) 50%, var(--fx-sweep-soft, rgba(255, 255, 255, 0.7)) 56%, transparent 66%),
+    var(--fx-metal);
+  background-size: 220% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px var(--fx-metal-shadow));
+  animation: fx-sweep 3.6s linear infinite;
+}
+/* On dark backgrounds: brighter metal, no drop shadow */
+.fx-metal-light {
+  background-image:
+    linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.75) 44%, #fff 50%, rgba(255, 255, 255, 0.75) 56%, transparent 66%),
+    var(--fx-metal-light);
+  filter: none;
+}
+@keyframes fx-sweep {
+  0% { background-position: 170% 0, 0 0; }
+  100% { background-position: -70% 0, 0 0; }
+}
+
+/* Static dark "brushed metal" — for big numbers */
+.fx-metal-ink {
+  background-image: var(--fx-metal-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- 2. Shimmering text (white on dark) --------------------------- */
+.fx-text-shine {
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.55) 44%, #fff 49%, #fff 51%, rgba(255, 255, 255, 0.55) 56%, rgba(255, 255, 255, 0.55) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-text-shine 3.4s linear infinite;
+}
+@keyframes fx-text-shine {
+  0% { background-position: 200% center; }
+  100% { background-position: 0% center; }
+}
+
+/* ---------- 3. Word-by-word entrance (hero headlines) -------------------- */
+.fx-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.45em);
+  animation: fx-word-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fx-word-in {
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+/* simple fade-up for non-word elements in the hero */
+.fx-fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fx-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fx-fade-up {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 4. Reveal on scroll ----------------------------------------- */
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.fx-reveal[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.fx-reveal[data-variant='scale'] { transform: translateY(20px) scale(0.96); }
+.fx-reveal[data-variant='left'] { transform: translateX(-36px); }
+.fx-reveal[data-variant='right'] { transform: translateX(36px); }
+.fx-reveal[data-shown='true'][data-variant] { transform: none; }
+
+/* ---------- 5. Living backgrounds --------------------------------------- */
+.fx-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  animation: fx-blob-float 12s ease-in-out infinite;
+}
+@keyframes fx-blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(28px, -22px) scale(1.08); }
+}
+.fx-dot-pan {
+  background-image: radial-gradient(var(--fx-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  animation: fx-dot-pan 6s linear infinite;
+}
+@keyframes fx-dot-pan {
+  to { background-position: 22px 22px; }
+}
+.fx-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--fx-particle, rgba(255, 255, 255, 0.8));
+  box-shadow: 0 0 8px var(--fx-particle-glow, rgba(255, 255, 255, 0.6));
+  animation: fx-particle 8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fx-particle {
+  0%, 100% { opacity: 0.2; transform: translate(0, 0); }
+  50% { opacity: 0.9; transform: translate(12px, -16px); }
+}
+.fx-sweep-line {
+  animation: fx-hero-sweep 9s ease-in-out infinite;
+}
+@keyframes fx-hero-sweep {
+  0%, 100% { transform: translateX(-30%); }
+  50% { transform: translateX(30%); }
+}
+
+/* Scroll-down mouse indicator */
+.fx-mouse-dot {
+  background: var(--fx-accent);
+  animation: fx-mouse 1.8s ease-in-out infinite;
+}
+@keyframes fx-mouse {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+
+/* Twinkling starfield for dark heroes */
+.fx-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.75), transparent),
+    radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.4px 1.4px at 41% 27%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 57% 74%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.2px 1.2px at 66% 12%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 79% 48%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 90% 82%, rgba(255,255,255,.75), transparent),
+    radial-gradient(1px 1px at 6% 86%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 47% 92%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.2px 1.2px at 95% 22%, rgba(255,255,255,.65), transparent);
+  background-size: 640px 420px;
+  animation: fx-twinkle 6s ease-in-out infinite;
+}
+.fx-stars-2 { background-size: 900px 560px; background-position: 120px 60px; animation-duration: 9s; animation-delay: -3s; }
+@keyframes fx-twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+/* soft brand-coloured glow at the top of dark sections */
+.fx-glow {
+  background-image: radial-gradient(46% 60% at 50% -10%, var(--fx-glow), transparent 70%);
+}
+
+/* ---------- 6. Challenge fly-in scene ------------------------------------ */
+.fx-fly-stage { perspective: 900px; }
+.fx-fly {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateZ(-700px) scale(0.7);
+  transition:
+    opacity 0.7s ease,
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-fly[data-state='active'] { opacity: 1; filter: blur(0); transform: translateZ(0) scale(1); }
+.fx-fly[data-state='past'] { opacity: 0; filter: blur(10px); transform: translateZ(220px) scale(1.25); }
+.fx-cloud-word {
+  opacity: 0;
+  transform: translateY(18px) scale(0.85);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.fx-cloud[data-shown='true'] .fx-cloud-word { opacity: 1; transform: none; }
+.fx-cloud-muted { color: var(--fx-muted); }
+.fx-progress { background: var(--fx-progress-off); }
+.fx-progress[data-state='active'] { background: var(--fx-accent); }
+.fx-progress[data-state='past'] { background: var(--fx-accent); opacity: 0.6; }
+
+/* ---------- 7. Marquee rows ---------------------------------------------- */
+.fx-marquee {
+  animation: fx-marquee 40s linear infinite;
+}
+.fx-marquee[data-reverse='true'] { animation-direction: reverse; }
+.group:hover .fx-marquee { animation-play-state: paused; }
+@keyframes fx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 8. Dark section: beams + flowing lines ----------------------- */
+.fx-beam {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fx-beam), transparent);
+  animation: fx-beam 14s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fx-beam {
+  0% { opacity: 0; transform: translateX(-40%); }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(160%); }
+}
+.fx-flow {
+  stroke: var(--fx-line);
+  stroke-dasharray: 6 10;
+  animation: fx-flow 18s linear infinite;
+}
+@keyframes fx-flow {
+  to { stroke-dashoffset: -480; }
+}
+.fx-node {
+  fill: var(--fx-node);
+  animation: fx-node 4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes fx-node {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.6); }
+}
+
+/* ---------- 9. Hover polish --------------------------------------------- */
+/* light sweeps across a button on hover */
+.fx-btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.fx-btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-btn-shine:hover::after { transform: translateX(120%); }
+
+/* card lift with a soft brand glow */
+.fx-lift {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.fx-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px -18px var(--fx-lift-shadow);
+}
+.fx-lift:hover .fx-icon { transform: rotate(-8deg) scale(1.1); }
+.fx-icon { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease; }
+
+/* gradient border that lights up on hover */
+.fx-glow-border { position: relative; }
+.fx-glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--fx-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.fx-glow-border:hover::before { opacity: 1; }
+
+/* animated underline (editorial links) */
+.fx-underline {
+  background-image: linear-gradient(var(--fx-accent), var(--fx-accent));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+.fx-underline:hover, .group:hover .fx-underline { background-size: 100% 2px; }
+
+/* pulsing ring around an "in progress" marker */
+.fx-pulse-ring { animation: fx-pulse-ring 2s ease-out infinite; }
+@keyframes fx-pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--fx-glow); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+/* bar that grows from the left on load */
+.fx-grow-x {
+  transform-origin: left;
+  animation: fx-grow-x 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+@keyframes fx-grow-x {
+  from { transform: scaleX(0); }
+}
+
+/* path that draws itself once on load (decorative swooshes) */
+.fx-draw-in {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: fx-draw-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+@keyframes fx-draw-in {
+  to { stroke-dashoffset: 0; }
+}
+/* gentle twinkle + float for the logo's star */
+.fx-twinkle-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-twinkle-star 3.2s ease-in-out infinite;
+}
+@keyframes fx-twinkle-star {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.12) rotate(12deg); opacity: 0.85; }
+}
+/* slow orbit rotation */
+.fx-orbit { transform-box: fill-box; transform-origin: center; animation: fx-orbit 60s linear infinite; }
+@keyframes fx-orbit { to { transform: rotate(360deg); } }
+
+/* ---------- Accessibility: respect reduced motion ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .fx-metal, .fx-metal-light, .fx-text-shine, .fx-blob, .fx-dot-pan, .fx-particle, .fx-sweep-line,
+  .fx-mouse-dot, .fx-marquee, .fx-stars, .fx-beam, .fx-flow, .fx-node, .fx-pulse-ring, .fx-grow-x, .fx-twinkle-star, .fx-orbit { animation: none !important; }
+  .fx-draw-in { animation: none !important; stroke-dashoffset: 0; }
+  .fx-word, .fx-fade-up { animation: none !important; opacity: 1; filter: none; transform: none; }
+  .fx-reveal, .fx-fly, .fx-cloud-word { transition: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+  .fx-fly[data-state='past'], .fx-fly[data-state='upcoming'] { opacity: 0 !important; }
+  .fx-lift, .fx-icon, .fx-btn-shine::after, .fx-underline { transition: none !important; }
+}
