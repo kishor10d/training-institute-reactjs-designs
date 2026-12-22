@@ -2,26 +2,24 @@ import type { IconKey } from '../icons';
 import type { TrackId } from './programs';
 
 /**
- * Page copy for CampusNexus. The client has supplied only the logo and its lines
- * ("From Campus to Corporate. Bridging Campuses. Building Careers. Connecting Industries."),
- * so the rest is DRAFT copy written around that promise — review it with the client.
+ * Page copy for CampusNexus, taken from the client's "Website Developer Brief"
+ * (section numbers in the comments, e.g. §3.2). Copy marked DRAFT was written to fill a
+ * gap in the brief and must be approved by CampusNexus before launch (brief §10).
  */
 
-/* ------------------------------ Audiences ------------------------------ */
+/* ------------------------------ Audiences (§2, §3.1, §3.13) ------------------------------ */
 export type AudienceId = 'student' | 'college' | 'company';
 
-/** Hero content per audience (the "I'm a student / college / company" switcher). */
+/** The hero's Student / College / Company pathways and the audience cards. */
 export const audiences: Array<{
   id: AudienceId;
   label: string;
   icon: IconKey;
   kicker: string;
-  title: string;
-  accent: string;
+  /** body copy under the fixed hero headline */
   intro: string;
   primary: { label: string; to: string };
   secondary: { label: string; to: string };
-  points: string[];
   card: { title: string; text: string; to: string; cta: string };
 }> = [
   {
@@ -29,98 +27,118 @@ export const audiences: Array<{
     label: 'Student',
     icon: 'graduation',
     kicker: 'For students',
-    title: 'From campus',
-    accent: 'to corporate.',
-    intro: 'Industry-ready programs, live projects and placement support that turn your degree into your first great job.',
-    primary: { label: 'Explore programs', to: '/programs' },
-    secondary: { label: 'Take the 60-sec quiz', to: '/programs#quiz' },
-    points: ['Placement support', 'Live industry projects', 'Industry certificates'],
-    card: { title: 'Students', text: 'Job-ready programs, live projects, internships, interview preparation and placement drives.', to: '/programs', cta: 'Find your program' },
+    intro:
+      'Industry-oriented training, practical projects, internship opportunities and career preparation designed to help students develop the skills employers look for.',
+    primary: { label: 'Explore Programs', to: '/programs' },
+    secondary: { label: 'Partner With Us', to: '/for-colleges' },
+    card: {
+      title: 'For Students',
+      text: "We Don't Just Teach Skills. We Build Careers. Technical training, internships and aptitude & employability training.",
+      to: '/programs',
+      cta: 'Find the Right Program',
+    },
   },
   {
     id: 'college',
     label: 'College',
     icon: 'school',
-    kicker: 'For colleges & universities',
-    title: 'Make your campus',
-    accent: 'industry-ready.',
-    intro: 'Partnerships, faculty development and centres of excellence that connect your students with what industry needs.',
-    primary: { label: 'Partner with us', to: '/colleges' },
-    secondary: { label: 'Schedule a meeting', to: '/colleges#enquiry' },
-    points: ['Campus MOUs', 'Faculty development', 'Placement drives'],
-    card: { title: 'Colleges', text: 'Campus partnerships and MOUs, faculty development programs, centres of excellence and placement drives.', to: '/colleges', cta: 'Partner with us' },
+    kicker: 'For colleges',
+    intro:
+      'We partner with educational institutions to bridge the gap between academic learning and industry expectations, with programs planned around your requirements and academic schedule.',
+    primary: { label: 'Discuss Institutional Partnership', to: '/for-colleges#enquiry' },
+    secondary: { label: 'Our Training Process', to: '/for-colleges#process' },
+    card: {
+      title: 'For Colleges',
+      text: 'Your Campus. Our Expertise. Better Career Outcomes. Customised training that strengthens student competencies and placement readiness.',
+      to: '/for-colleges',
+      cta: 'Plan a Training Program',
+    },
   },
   {
     id: 'company',
     label: 'Company',
     icon: 'building',
     kicker: 'For companies',
-    title: 'Hire talent that is',
-    accent: 'ready on day one.',
-    intro: 'Pre-trained, assessed freshers, campus hiring drives and corporate training — talent that contributes from the first week.',
-    primary: { label: 'Hire talent', to: '/hire' },
-    secondary: { label: 'Corporate training', to: '/corporate-training' },
-    points: ['Assessed freshers', 'Custom hiring drives', 'Corporate upskilling'],
-    card: { title: 'Companies', text: 'Hire trained, job-ready freshers, run campus hiring drives and upskill your teams.', to: '/hire', cta: 'Hire talent' },
+    // DRAFT — the brief gives no company copy beyond the "Explore an Industry Collaboration" CTA.
+    intro: 'Work with CampusNexus on industry interaction, student projects and recruitment-related engagement with trained students.',
+    primary: { label: 'Explore an Industry Collaboration', to: '/for-companies#enquiry' },
+    secondary: { label: 'For Companies', to: '/for-companies' },
+    card: {
+      title: 'For Companies',
+      text: 'Bringing Industry Expectations Closer to Academic Learning. Collaborate on projects, industry interaction and recruitment.',
+      to: '/for-companies',
+      cta: 'Explore a Collaboration',
+    },
   },
 ];
 
-/* -------------------------------- Journey ------------------------------- */
-export const journey: Array<{ title: string; text: string; icon: IconKey }> = [
-  { title: 'Enroll', text: 'Free counselling and a skills check to find the right track for you.', icon: 'compass' },
-  { title: 'Learn live', text: 'Mentor-led sessions, hands-on labs and regular code reviews.', icon: 'laptop' },
-  { title: 'Build projects', text: 'Real briefs and real deadlines — a portfolio that speaks for you.', icon: 'rocket' },
-  { title: 'Get certified', text: 'Assessments and certificates that show what you can do.', icon: 'certificate' },
-  { title: 'Get placed', text: 'Résumé reviews, mock interviews, hiring drives and our partner network.', icon: 'star' },
-];
+/* ------------------------------ Hero (§3.1) ------------------------------ */
+export const hero = {
+  title: 'From Campus to Corporate.',
+  accent: 'We Build Industry-Ready Careers.',
+  /** Brief §8 homepage banner line */
+  banner: 'Building Skills Today. Preparing Professionals for Tomorrow.',
+};
 
-/* ------------------------------ Why us ------------------------------ */
-export const whyUs: Array<{ title: string; text: string; icon: IconKey }> = [
-  { title: 'Industry-designed curriculum', text: 'Programs shaped around the skills companies actually hire for.', icon: 'target' },
-  { title: 'Mentors from industry', text: 'Learn from practitioners who build and ship software every day.', icon: 'users' },
-  { title: 'Live projects & internships', text: 'Work on real briefs so your first job is not your first project.', icon: 'rocket' },
-  { title: 'Placement support', text: 'Résumés, mock interviews, soft skills and hiring drives.', icon: 'briefcase' },
-  { title: 'Classroom & live online', text: 'Learn at a centre or join live online batches from anywhere.', icon: 'laptop' },
-  { title: 'Certificates you can verify', text: 'Every certificate can be checked online by employers.', icon: 'certificate' },
-];
-
-/* ------------------------------ About ------------------------------ */
-export const about = {
-  title: 'Bridging campus and corporate',
-  lead: 'CampusNexus exists to close the gap between what campuses teach and what companies need.',
-  paragraphs: [
-    'Every year, talented graduates step out of college ready to work — yet many struggle to land their first role, while companies struggle to find people who can contribute from day one.',
-    'CampusNexus brings the three together: students get industry-ready skills and real projects, colleges get partnerships that keep their programs current, and companies get trained, assessed talent.',
-  ],
-  mission: 'To make every graduate industry-ready by bridging campuses, building careers and connecting industries.',
-  vision: 'A future where no talented student is held back by the gap between campus and corporate.',
-  values: [
-    { title: 'Outcomes first', text: 'We measure success by careers launched, not certificates issued.', icon: 'target' as IconKey },
-    { title: 'Learning by doing', text: 'Projects, labs and real briefs over lectures and slides.', icon: 'laptop' as IconKey },
-    { title: 'Industry connected', text: 'Curriculum, mentors and hiring shaped with companies.', icon: 'handshake' as IconKey },
-    { title: 'Student-centric', text: 'Honest counselling and support at every step of the journey.', icon: 'heart' as IconKey },
+/* ------------------------------ Credibility (§3.2) ------------------------------ */
+export const credibility = {
+  title: 'Bridging the Gap Between',
+  accent: 'Education and Industry.',
+  text: 'We work with students and educational institutions to connect academic learning with practical skills and industry expectations. Through structured training, hands-on learning and career-focused development, we aim to help students become more confident and workplace-ready.',
+  themes: [
+    { title: 'Industry-Relevant Learning', icon: 'target' as IconKey },
+    { title: 'Practical Skill Development', icon: 'laptop' as IconKey },
+    { title: 'Institutional Collaboration', icon: 'handshake' as IconKey },
   ],
 };
 
-/* ------------------------------ Colleges ------------------------------ */
+/* ------------------------------ Why choose (§3.3) ------------------------------ */
+export const whyUs: Array<{ title: string; text: string; icon: IconKey }> = [
+  { title: 'Industry-Relevant Curriculum', text: 'Programs designed around relevant tools, technologies and workplace expectations.', icon: 'book' },
+  { title: 'Hands-on Learning', text: 'Practical assignments, guided projects and application-based sessions.', icon: 'laptop' },
+  { title: 'Qualified Trainers', text: 'Trainers with verified qualifications, experience and areas of expertise.', icon: 'users' },
+  { title: 'Career-Focused Development', text: 'Technical skills, aptitude, communication and interview preparation.', icon: 'compass' },
+  { title: 'College Partnerships', text: 'Programs planned around institutional requirements and academic schedules.', icon: 'school' },
+  { title: 'Industry Engagement', text: 'Opportunities for industry interaction, projects and recruitment-related engagement where available.', icon: 'building' },
+];
+
+/* ------------------------------ Training delivery process (§3.6) ------------------------------ */
+export const deliveryProcess: Array<{ title: string; text: string; icon: IconKey }> = [
+  { title: 'Understand Institutional Requirements', text: 'Identify student levels, skill gaps, academic schedules and desired outcomes.', icon: 'search' },
+  { title: 'Design a Customized Plan', text: 'Recommend course content, duration, delivery mode, batch structure and assessment approach.', icon: 'pen' },
+  { title: 'Deliver Practical Training', text: 'Conduct planned sessions, activities, assignments and projects.', icon: 'presentation' },
+  { title: 'Assess Student Progress', text: 'Use pre-assessments, post-assessments, attendance and periodic evaluations as appropriate.', icon: 'chart' },
+  { title: 'Review and Report', text: 'Share agreed reports on attendance, participation, assessment results, feedback and completion.', icon: 'certificate' },
+];
+export const deliveryNote = 'The exact process and deliverables may vary by program and institutional agreement.';
+/** Kept for the hidden pages that still use it. */
+export const journey = deliveryProcess;
+
+/* ------------------------------ About (§5) ------------------------------ */
+export const about = {
+  title: 'About',
+  accent: 'CampusNexus',
+  lead: 'The technical training, internship and career development venture of Xcel Tech.',
+  text: 'CampusNexus is the technical training, internship and career development venture of Xcel Tech. We focus on connecting academic learning with practical industry requirements through structured training programs, hands-on learning and institutional collaborations. Our aim is to help students develop relevant skills, build confidence and prepare for professional opportunities, while supporting educational institutions in strengthening student employability.',
+};
+
+/* ------------------------------ For colleges (§3.5) ------------------------------ */
 export const colleges = {
-  title: 'Make your campus',
-  accent: 'industry-ready.',
-  intro: 'We partner with colleges and universities to bring industry skills, projects and hiring opportunities to campus.',
+  title: 'Your Institutional',
+  accent: 'Training Partner.',
+  message: 'Your Campus. Our Expertise. Better Career Outcomes.',
+  intro:
+    'We partner with educational institutions to bridge the gap between academic learning and industry expectations. Our customized programs help colleges strengthen student competencies, support placement readiness and prepare graduates for professional opportunities.',
   offerings: [
-    { title: 'Campus partnerships (MOUs)', text: 'A structured partnership for training, projects and placement support.', icon: 'handshake' as IconKey },
-    { title: 'Faculty development programs', text: 'Hands-on FDPs that keep faculty current with industry tools and practice.', icon: 'presentation' as IconKey },
-    { title: 'Centres of excellence', text: 'On-campus labs and programs in high-demand technologies.', icon: 'award' as IconKey },
-    { title: 'Value-added courses', text: 'Certification courses that run alongside the regular curriculum.', icon: 'book' as IconKey },
-    { title: 'Campus placement drives', text: 'Hiring drives with our partner companies for your students.', icon: 'briefcase' as IconKey },
-    { title: 'Workshops & hackathons', text: 'Events that bring industry problems and mentors to campus.', icon: 'lightbulb' as IconKey },
+    { title: 'Campus-based technical training', text: 'Technical training delivered on campus, planned around your academic schedule.', icon: 'code' as IconKey },
+    { title: 'Department-specific aptitude programs', text: 'Aptitude programs designed for the needs of each department.', icon: 'target' as IconKey },
+    { title: 'Soft skills & placement preparation', text: 'Communication, confidence and interview preparation for your students.', icon: 'chat' as IconKey },
+    { title: 'Internship & project-based learning', text: 'Practical exposure through internships and guided projects.', icon: 'briefcase' as IconKey },
+    { title: 'Faculty development & workshops', text: 'Faculty development programs or workshops where offered.', icon: 'presentation' as IconKey },
+    { title: 'Industry engagement & recruitment support', text: 'Industry interaction and recruitment-related support where available.', icon: 'handshake' as IconKey },
   ],
-  steps: [
-    { title: 'Discovery call', text: 'We understand your students, programs and goals.' },
-    { title: 'Tailored proposal', text: 'A partnership plan with training, projects and drives.' },
-    { title: 'MOU & launch', text: 'Sign the MOU and launch with a kick-off on campus.' },
-    { title: 'Review & grow', text: 'Regular reviews of outcomes and the next steps.' },
-  ],
+  /** kept for compatibility; the colleges page now shows the delivery process */
+  steps: [] as Array<{ title: string; text: string }>,
 };
 
 /* ------------------------------ Companies ------------------------------ */
@@ -155,33 +173,77 @@ export const corporateTraining = {
 };
 
 /* ------------------------------ Students ------------------------------ */
+// DRAFT — the brief gives the internship pillar copy (§3.4) and the policy topics (§6);
+// selection, duration, stipend and certificate terms come from the client.
 export const internships = {
-  title: 'Internships that',
-  accent: 'count as experience.',
-  intro: 'Work on real projects with mentors, earn an internship certificate and build a portfolio employers can see.',
+  title: 'Internships',
+  accent: 'for practical exposure.',
+  intro: 'Structured internship programs designed to provide practical exposure, project experience and an understanding of professional work practices.',
   steps: [
-    { title: 'Apply', text: 'Pick a track and tell us about yourself.' },
-    { title: 'Get onboarded', text: 'Meet your mentor and team, set up your tools.' },
-    { title: 'Build', text: 'Work on a real project with weekly reviews.' },
-    { title: 'Showcase', text: 'Present your work and receive your certificate.' },
+    { title: 'Apply', text: 'Share your details, qualification and area of interest.' },
+    { title: 'Selection', text: 'Selection follows the criteria in our Internship Policy.' },
+    { title: 'Work on projects', text: 'Practical, supervised work with defined deliverables.' },
+    { title: 'Complete', text: 'Certificate on meeting the completion conditions.' },
   ],
   benefits: [
-    { title: 'Real projects', text: 'Not toy exercises — briefs with real users and deadlines.', icon: 'rocket' as IconKey },
-    { title: 'Mentor reviews', text: 'Weekly code and design reviews from industry mentors.', icon: 'users' as IconKey },
-    { title: 'Certificate', text: 'A verifiable internship certificate on completion.', icon: 'certificate' as IconKey },
-    { title: 'Placement boost', text: 'Strong interns get priority in hiring drives.', icon: 'trophy' as IconKey },
+    { title: 'Practical exposure', text: 'Experience of real tasks and professional work practices.', icon: 'rocket' as IconKey },
+    { title: 'Project experience', text: 'Guided project work you can show and explain.', icon: 'laptop' as IconKey },
+    { title: 'Supervision', text: 'Work reviewed and guided by a supervisor.', icon: 'users' as IconKey },
+    { title: 'Certificate', text: 'Issued on meeting the certificate conditions.', icon: 'certificate' as IconKey },
+  ],
+  /** Brief §6 Internship Policy topics, shown as "to be announced" until the policy exists. */
+  terms: ['Selection process', 'Duration', 'Project / work expectations', 'Supervision', 'Deliverables', 'Certificate conditions', 'Paid or unpaid'],
+};
+
+/** Hidden page (features.placementsPage). Brief §7: preparation & assistance, never a guarantee. */
+export const placements = {
+  title: 'Placement preparation',
+  accent: '& assistance.',
+  intro: 'Preparation for recruitment processes and help connecting with opportunities where available. Placement assistance does not guarantee a job.',
+  support: [
+    { title: 'Résumé & profile', text: 'Profiles that show your projects and skills clearly.', icon: 'certificate' as IconKey },
+    { title: 'Mock interviews', text: 'Technical and HR mock interviews with feedback.', icon: 'mic' as IconKey },
+    { title: 'Aptitude & soft skills', text: 'Practice for aptitude and communication rounds.', icon: 'chat' as IconKey },
+    { title: 'Opportunities', text: 'Recruitment-related engagement where available.', icon: 'briefcase' as IconKey },
   ],
 };
 
-export const placements = {
-  title: 'From classroom',
-  accent: 'to career.',
-  intro: 'Placement support is built into every program — from your first résumé to your offer letter.',
-  support: [
-    { title: 'Résumé & LinkedIn', text: 'Profiles that show your projects and skills clearly.', icon: 'certificate' as IconKey },
-    { title: 'Mock interviews', text: 'Technical and HR mock interviews with feedback.', icon: 'mic' as IconKey },
-    { title: 'Aptitude & soft skills', text: 'Practice for the rounds before the technical ones.', icon: 'chat' as IconKey },
-    { title: 'Hiring drives', text: 'Drives and referrals with our hiring partners.', icon: 'briefcase' as IconKey },
+/* ------------------------------ Trainers (§3.8) ------------------------------ */
+/**
+ * TO CONFIRM — real trainers only, with consent (brief §3.8). Empty = "coming soon".
+ * photo: file in /public/trainers/.
+ */
+export const trainers: Array<{
+  name: string;
+  role: string;
+  photo: string;
+  qualifications: string[];
+  industryExperience: string;
+  trainingExperience: string;
+  expertise: string[];
+  intro: string;
+}> = [];
+
+/* ------------------------------ Projects (§3.9) ------------------------------ */
+/** TO CONFIRM — genuine projects with permission. `kind` must say whether it is a sample/demo or student work. */
+export const projects: Array<{ title: string; kind: 'student' | 'sample'; objective: string; tools: string[]; contribution: string; outcome: string; image?: string; link?: string }> = [];
+
+/* ------------------------------ Partners (§3.10) ------------------------------ */
+/** TO CONFIRM — genuine partners only, with permission. */
+export const partnerships: Array<{ name: string; logo?: string; nature: string; year?: string; status: 'completed' | 'ongoing' }> = [];
+
+/* ------------------------------ Testimonials (§3.11) ------------------------------ */
+/** TO CONFIRM — real, consented testimonials only. */
+export const testimonials: Array<{ name: string; role: string; institution?: string; batch?: string; quote: string }> = [];
+
+/* ------------------------------ Final enquiry (§3.13) ------------------------------ */
+export const finalCta = {
+  title: 'Take the Next Step with',
+  accent: 'CampusNexus.',
+  options: [
+    { who: 'Students', title: 'Find the Right Program for You.', to: '/contact#student', cta: 'Enquire as a student', icon: 'graduation' as IconKey },
+    { who: 'Colleges', title: 'Plan a Training Program for Your Institution.', to: '/for-colleges#enquiry', cta: 'Enquire as a college', icon: 'school' as IconKey },
+    { who: 'Companies', title: 'Explore an Industry Collaboration.', to: '/for-companies#enquiry', cta: 'Enquire as a company', icon: 'building' as IconKey },
   ],
 };
 
@@ -223,29 +285,45 @@ export const quiz: Array<{ q: string; options: Array<{ label: string; emoji: str
   },
 ];
 
-/* ------------------------------ FAQ ------------------------------ */
-/** DRAFT answers — confirm every answer with the client before launch. */
+/* ------------------------------ FAQ (§3.12) ------------------------------ */
+/**
+ * DRAFT — the questions are from the brief; the answers say only what the brief itself
+ * states and must be checked against the real program policies before launch.
+ */
 export const faqs: Array<{ group: string; items: Array<{ q: string; a: string }> }> = [
   {
     group: 'Programs',
     items: [
-      { q: 'Do I need prior coding experience?', a: 'No. Most programs start from the fundamentals; a short counselling call helps you pick the right starting point.' },
-      { q: 'Are classes live or recorded?', a: 'Classes are live — at the centre or online — with recordings available for revision.' },
-      { q: 'Can I join from outside the city?', a: 'Yes. Live online batches follow the same curriculum, projects and placement support.' },
+      { q: 'Who can join?', a: 'Eligibility depends on the program and is listed on each program page. If you are unsure, send us an enquiry and we will help you choose.' },
+      { q: 'What are the prerequisites?', a: 'Prerequisites are listed on each program page. Some programs start from the fundamentals; others need prior knowledge.' },
+      { q: 'Is the program online or offline?', a: 'The delivery mode is listed on each program page. Ask us about the current options for the program you are interested in.' },
+      { q: 'What is the duration and schedule?', a: 'Duration and schedule vary by program and are listed on each program page, or shared when you enquire.' },
+      { q: 'What is included in the fee?', a: 'Fees and what they include are shown on each program page. Where a fee is not listed, contact us and we will share the details.' },
+      { q: 'Are projects included?', a: 'Yes. Our training includes practical assignments, guided projects and application-based sessions. The projects for each program are listed on its page.' },
     ],
   },
   {
-    group: 'Fees & certificates',
+    group: 'Assessment & certificates',
     items: [
-      { q: 'Can I pay the fees in instalments?', a: 'Instalment options are available for most programs — ask your counsellor for details.' },
-      { q: 'Will I get a certificate?', a: 'Yes. Every certificate has an ID that employers can verify on our website.' },
+      { q: 'How are students assessed?', a: 'Depending on the program, through pre-assessments, post-assessments, attendance and periodic evaluations.' },
+      { q: 'What are the certificate criteria?', a: 'Who issues the certificate, the eligibility and completion requirements, and whether it is a participation or completion certificate are set out in our Certificate Policy.' },
     ],
   },
   {
-    group: 'Placements',
+    group: 'Internships & placement support',
     items: [
-      { q: 'Do you offer placement support?', a: 'Yes — résumé reviews, mock interviews, aptitude preparation and hiring drives with partner companies.' },
-      { q: 'Do you guarantee a job?', a: 'We do not promise guaranteed placement; we give you the skills, projects, preparation and opportunities to earn one.' },
+      { q: 'Is internship placement guaranteed?', a: 'No. Internships follow a selection process. The selection criteria, duration and terms are set out in our Internship Policy.' },
+      { q: 'Is a job guaranteed?', a: 'No. Training and placement assistance improve your readiness for recruitment, but they do not guarantee a job, unless a specific written guarantee has been given to you.' },
+      {
+        q: 'What kind of placement support is offered?',
+        a: 'Placement preparation means building your aptitude, communication and interview skills. Placement assistance means help connecting with recruitment opportunities where available. Neither is a guaranteed placement. The support included in each program is listed on its page.',
+      },
+    ],
+  },
+  {
+    group: 'For colleges',
+    items: [
+      { q: 'Can a college request a customized program?', a: 'Yes. We plan programs around each institution’s requirements and academic schedule, starting with an understanding of student levels, skill gaps and desired outcomes.' },
     ],
   },
 ];
@@ -310,7 +388,7 @@ export const posts: Array<{ slug: string; title: string; excerpt: string; date: 
     body: [
       'Start with what you enjoy: building products, finding patterns in data or keeping systems running.',
       'Then look at roles in your city and online. All three tracks have strong demand for freshers who can show real projects.',
-      'Not sure? Take our 60-second quiz or book a free counselling call.',
+      'Not sure? Send us an enquiry and we will help you choose.',
     ],
   },
 ];

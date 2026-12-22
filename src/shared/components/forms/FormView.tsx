@@ -15,13 +15,17 @@ function schemaFor(fields: FieldSpec[]) {
   const shape: Record<string, z.ZodType> = {};
   for (const f of fields) {
     let s: z.ZodType;
-    if (f.type === 'email') s = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address'));
-    else if (f.type === 'tel')
+    if (f.type === 'email') {
+      s = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address'));
+      if (!f.required) s = z.literal('').or(s);
+    } else if (f.type === 'tel') {
       s = z
         .string()
         .trim()
         .transform((v) => v.replace(/[\s()-]/g, ''))
         .pipe(z.string().regex(PHONE, 'Enter a valid phone number (10–15 digits)'));
+      if (!f.required) s = z.literal('').or(s);
+    }
     else if (f.type === 'select') s = f.required ? z.string().min(1, `Please choose ${f.label.toLowerCase()}`) : z.string().optional();
     else {
       const max = f.type === 'textarea' ? 2000 : 120;
@@ -137,7 +141,9 @@ export function FormView({ spec, prefill }: { spec: FormSpec; prefill?: Record<s
       <button type="submit" className={kit.submit}>
         <Send size={17} /> {spec.submit}
       </button>
-      <p className={kit.note}>Submitting opens your email app addressed to {site.email}.</p>
+      <p className={kit.note}>
+        We use these details only to respond to your enquiry. Submitting opens your email app with a message to {site.email}.
+      </p>
     </form>
   );
 }

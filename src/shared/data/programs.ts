@@ -1,9 +1,69 @@
 import type { IconKey } from '../icons';
+import { features } from '../features';
 
+/* ─────────────────────────── The three pillars (brief §3.4) ─────────────────────────── */
+export type PillarId = 'technical' | 'internships' | 'aptitude';
+export type Pillar = {
+  id: PillarId;
+  /** page URL */
+  path: string;
+  label: string;
+  short: string;
+  icon: IconKey;
+  /** Brief §3.4 copy */
+  text: string;
+  /** Brief §8 key message for this pillar's section (if any) */
+  message?: string;
+  covers: string[];
+  /**
+   * Brief §3.4: each pillar page shows curriculum, duration, delivery mode, eligibility and
+   * learning outcomes. TO CONFIRM — empty values show as "To be announced".
+   */
+  details: { curriculum: string[]; duration: string; mode: string; eligibility: string; outcomes: string[] };
+};
+
+export const pillars: Pillar[] = [
+  {
+    id: 'technical',
+    path: '/programs/technical-training',
+    label: 'Technical Training',
+    short: 'Industry-oriented technical courses',
+    icon: 'code',
+    text: 'Industry-oriented technical courses, practical sessions, guided projects and skill development for students.',
+    message: 'Learning Beyond Classrooms. Skills Beyond Degrees.',
+    covers: ['Industry-oriented technical courses', 'Practical sessions', 'Guided projects', 'Skill development'],
+    details: { curriculum: [], duration: '', mode: '', eligibility: '', outcomes: [] },
+  },
+  {
+    id: 'internships',
+    path: '/internships',
+    label: 'Internships',
+    short: 'Practical exposure and project experience',
+    icon: 'briefcase',
+    text: 'Structured internship programs designed to provide practical exposure, project experience and an understanding of professional work practices.',
+    covers: ['Practical exposure', 'Project experience', 'Professional work practices'],
+    details: { curriculum: [], duration: '', mode: '', eligibility: '', outcomes: [] },
+  },
+  {
+    id: 'aptitude',
+    path: '/programs/aptitude-employability',
+    label: 'Aptitude & Employability Training',
+    short: 'Aptitude, communication and interview skills',
+    icon: 'target',
+    text: 'Developing quantitative aptitude, logical reasoning, communication, confidence and interview skills to improve career readiness.',
+    covers: ['Quantitative aptitude', 'Logical reasoning', 'Communication', 'Confidence', 'Interview skills'],
+    details: { curriculum: [], duration: '', mode: '', eligibility: '', outcomes: [] },
+  },
+];
+export const getPillar = (id: PillarId) => pillars.find((p) => p.id === id)!;
+
+/* ─────────────────────────── Courses ─────────────────────────── */
 /**
- * SAMPLE PROGRAMS — the client has not supplied its course list yet.
- * Replace names, tools, durations and modules with the real catalogue.
- * Adding a program here creates /programs/<slug> automatically.
+ * SAMPLE COURSES — the client has not supplied its course list yet, so these stay hidden
+ * (features.samplePrograms = false) and the site says "course list coming soon".
+ * Replace them with the confirmed catalogue (brief §3.7), then publish by setting each
+ * course's `confirmed: true`. Adding a course here creates /programs/<slug>.
+ * `track` groups Technical Training courses on the Programs page.
  */
 export type TrackId = 'fullstack' | 'data-ai' | 'cloud' | 'design-marketing';
 
@@ -16,6 +76,9 @@ export const tracks: Array<{ id: TrackId; label: string; icon: IconKey; gradient
 
 export type Program = {
   slug: string;
+  /** set true once the client has confirmed this course (brief §3.7) */
+  confirmed?: boolean;
+  pillar?: PillarId;
   track: TrackId;
   name: string;
   short: string;
@@ -28,10 +91,21 @@ export type Program = {
   modules: Array<{ title: string; topics: string[] }>;
   projects: string[];
   roles: string[];
+  /* Brief §3.7 — remaining course-page fields. Missing ones show "To be announced". */
+  audience?: string;
+  prerequisites?: string;
+  schedule?: string;
+  trainer?: string;
+  /** fee text, e.g. '₹XX,XXX'; empty = "Contact us for fees" */
+  fee?: string;
+  assessment?: string;
+  certificate?: string;
+  supportIncluded?: string[];
+  faqs?: Array<{ q: string; a: string }>;
 };
 
 const MODE = 'Classroom · Live online';
-const DURATION = 'X months'; // TO CONFIRM per program
+const DURATION = ''; // TO CONFIRM per course
 
 export const programs: Program[] = [
   {
@@ -190,3 +264,7 @@ export const programs: Program[] = [
 
 export const getProgram = (slug: string) => programs.find((p) => p.slug === slug);
 export const trackOf = (p: Program) => tracks.find((t) => t.id === p.track)!;
+
+/** Courses visible on the site: confirmed ones, or all samples in preview mode. */
+export const publishedPrograms = programs.filter((p) => p.confirmed || features.samplePrograms);
+export const getPublishedProgram = (slug: string) => publishedPrograms.find((p) => p.slug === slug);

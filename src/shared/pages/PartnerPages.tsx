@@ -1,41 +1,64 @@
 import { colleges, corporateTraining, hire } from '@/shared/data/content';
 import { forms } from '@/shared/data/forms';
-import { programs, tracks } from '@/shared/data/programs';
+import { features } from '@/shared/features';
+import { publishedPrograms as programs, tracks } from '@/shared/data/programs';
 import { useKit, useTo } from '@/shared/kit';
 import { Reveal } from '@/shared/motion';
 import { Container, FeatureGrid, Section, SectionHead, Steps } from '@/shared/sections/basics';
 import { Constellation, StatsRow } from '@/shared/sections/more';
+import { ComingSoon } from '@/shared/sections/proof';
 import { FormSection } from './partials';
 
 export function CollegesPage() {
-  const { PageHero, Button } = useKit();
+  const { PageHero, Button, Journey, t } = useKit();
   return (
     <>
       <PageHero
-        crumbs={[{ label: 'For colleges' }]}
-        eyebrow="For colleges & universities"
+        crumbs={[{ label: 'For Colleges' }]}
+        eyebrow="For educational institutions"
         title={colleges.title}
         accent={colleges.accent}
         intro={colleges.intro}
-        actions={<Button href="#enquiry">Schedule a meeting</Button>}
+        actions={
+          <>
+            <Button href="#enquiry">Discuss Institutional Partnership</Button>
+            <Button href="#process" variant="secondary">
+              Our training process
+            </Button>
+          </>
+        }
       />
       <Section>
         <Container>
-          <SectionHead eyebrow="What we offer" title="Partnerships that" accent="work for students" center />
+          <SectionHead eyebrow="Institutional solutions" title="Your Campus. Our Expertise." accent="Better Career Outcomes." center />
           <div className="mt-12">
             <FeatureGrid items={colleges.offerings} />
           </div>
+          <Reveal>
+            <p className={`mx-auto mt-10 max-w-2xl text-center text-sm ${t.muted}`}>Programs are customised to each institution and planned around its academic schedule.</p>
+          </Reveal>
         </Container>
       </Section>
+      <Journey id="process" />
       <Section tone="alt">
         <Container>
-          <SectionHead eyebrow="How it works" title="From first call to" accent="campus launch" />
+          <SectionHead eyebrow="Institutional work" title="Partners and" accent="case studies" />
           <div className="mt-10">
-            <Steps steps={colleges.steps} />
+            <ComingSoon
+              icon="school"
+              text="Approved institution logos, case studies and letters of appreciation will be shown here once each engagement is confirmed and permission is given."
+            />
           </div>
         </Container>
       </Section>
-      <FormSection tone="plain" eyebrow="Partner with us" title="Let's build an" accent="industry-ready campus" intro="Tell us about your institution and what you're looking for — our partnerships team will get in touch." spec={forms.college} />
+      <FormSection
+        tone="plain"
+        eyebrow="Discuss institutional partnership"
+        title="Plan a Training Program for"
+        accent="Your Institution."
+        intro="Tell us about your institution and your requirements, and we will get in touch to understand them."
+        spec={forms.college}
+      />
     </>
   );
 }
@@ -46,7 +69,7 @@ export function HirePage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: 'Hire talent' }]}
+        crumbs={[{ label: 'For Companies' }]}
         eyebrow="For companies"
         title={hire.title}
         accent={hire.accent}
@@ -54,9 +77,11 @@ export function HirePage() {
         actions={
           <>
             <Button href="#enquiry">Send a hiring request</Button>
-            <Button href={to('/corporate-training')} variant="secondary">
-              Corporate training
-            </Button>
+            {features.corporateTrainingPage && (
+              <Button href={to('/corporate-training')} variant="secondary">
+                Corporate training
+              </Button>
+            )}
           </>
         }
       />
@@ -76,6 +101,7 @@ export function HirePage() {
           </div>
         </Container>
       </Section>
+      {programs.length > 0 && (
       <Section>
         <Container>
           <SectionHead eyebrow="Talent pool" title="Skills our students" accent="graduate with" center />
@@ -91,6 +117,7 @@ export function HirePage() {
           </div>
         </Container>
       </Section>
+      )}
       <FormSection eyebrow="Hire from us" title="Tell us who you're" accent="looking for" intro="Share the roles and numbers — we'll send matching, assessed profiles." spec={forms.hire} prefill={{ need: 'Fresher hiring' }} />
     </>
   );

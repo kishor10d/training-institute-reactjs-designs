@@ -1,48 +1,90 @@
-import { programs, tracks } from './programs';
+export type NavItem = { label: string; path: string };
+export type NavGroup = { label: string; items: NavItem[] };
 
-export type NavItem = { label: string; path: string; description?: string };
-export type NavGroup = { label: string; path?: string; items: NavItem[] };
+/** Brief §2: the main navigation, in this order. */
+export const mainNav: NavItem[] = [
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Programs', path: '/programs' },
+  { label: 'Internships', path: '/internships' },
+  { label: 'For Colleges', path: '/for-colleges' },
+  { label: 'For Companies', path: '/for-companies' },
+  { label: 'Our Trainers', path: '/trainers' },
+  { label: 'Contact Us', path: '/contact' },
+];
 
-/** Header menus. */
-export const navGroups: NavGroup[] = [
+/**
+ * Brief §6: transparency and policy pages. Each shows "coming soon" with the topics it will
+ * cover until the approved text is added to `body` (one paragraph per string).
+ */
+export type Policy = { slug: string; title: string; summary: string; covers: string[]; body?: string[] };
+export const policies: Policy[] = [
   {
-    label: 'Programs',
-    path: '/programs',
-    items: [
-      { label: 'All programs', path: '/programs', description: 'Find your track with the program finder' },
-      ...tracks.map((t) => ({ label: t.label, path: `/programs?track=${t.id}`, description: programs.filter((p) => p.track === t.id).map((p) => p.name).join(' · ') })),
-      { label: 'Internships', path: '/internships', description: 'Real projects with mentors' },
-      { label: 'Placements', path: '/placements', description: 'From résumé to offer letter' },
-    ],
+    slug: 'program-terms',
+    title: 'Program Terms',
+    summary: 'The terms that apply to our training programs.',
+    covers: ['Eligibility', 'Attendance', 'Batch changes', 'Access period', 'Learning resources', 'Completion requirements'],
   },
   {
-    label: 'Partners',
-    items: [
-      { label: 'For colleges', path: '/colleges', description: 'MOUs, faculty development, campus drives' },
-      { label: 'Hire talent', path: '/hire', description: 'Trained, assessed freshers' },
-      { label: 'Corporate training', path: '/corporate-training', description: 'Upskill your teams' },
-    ],
+    slug: 'fee-refund-policy',
+    title: 'Fee & Refund Policy',
+    summary: 'Payment, cancellation and refund terms, in plain language.',
+    covers: ['Payment terms', 'Cancellation conditions', 'Refund conditions', 'Applicable deadlines'],
   },
   {
-    label: 'About',
-    items: [
-      { label: 'About us', path: '/about', description: 'Our mission and values' },
-      { label: 'Life at CampusNexus', path: '/life', description: 'Events, hackathons and milestones' },
-      { label: 'Blog', path: '/blog', description: 'Career guides and news' },
-      { label: 'FAQ', path: '/faq', description: 'Questions, answered' },
-      { label: 'Verify certificate', path: '/verify', description: 'Check a CampusNexus certificate' },
-    ],
+    slug: 'certificate-policy',
+    title: 'Certificate Policy',
+    summary: 'Who issues our certificates and how to earn one.',
+    covers: ['Who issues the certificate', 'Eligibility criteria', 'Assessment and completion requirements', 'Participation or completion certificate'],
+  },
+  {
+    slug: 'internship-policy',
+    title: 'Internship Policy',
+    summary: 'How our internships work.',
+    covers: ['Selection', 'Duration', 'Project / work expectations', 'Supervision', 'Deliverables', 'Certificate conditions', 'Paid or unpaid'],
+  },
+  {
+    slug: 'placement-support-disclaimer',
+    title: 'Placement Support Disclaimer',
+    summary: 'The placement support we offer, and what it does not include.',
+    covers: ['The placement preparation and assistance offered', 'Training or placement assistance does not guarantee a job unless a specific written guarantee exists'],
+  },
+  {
+    slug: 'privacy',
+    title: 'Privacy Policy',
+    summary: 'How we handle the information you share with us.',
+    covers: ['What enquiry data is collected', 'Why it is collected', 'How it is used', 'How to contact us about your data'],
+  },
+  {
+    slug: 'terms',
+    title: 'Terms & Conditions',
+    summary: 'The terms for using this website and enrolling in our programs.',
+    covers: ['Website use', 'Program enrolment', 'Payments', 'Intellectual property', 'Other relevant terms'],
   },
 ];
+export const getPolicy = (slug: string) => policies.find((p) => p.slug === slug);
 
 /** Footer columns. */
 export const footerGroups: NavGroup[] = [
-  { label: 'Students', items: [{ label: 'Programs', path: '/programs' }, { label: 'Internships', path: '/internships' }, { label: 'Placements', path: '/placements' }, { label: 'Verify certificate', path: '/verify' }] },
-  { label: 'Partners', items: [{ label: 'For colleges', path: '/colleges' }, { label: 'Hire talent', path: '/hire' }, { label: 'Corporate training', path: '/corporate-training' }] },
-  { label: 'Company', items: [{ label: 'About us', path: '/about' }, { label: 'Life at CampusNexus', path: '/life' }, { label: 'Blog', path: '/blog' }, { label: 'FAQ', path: '/faq' }, { label: 'Contact', path: '/contact' }] },
+  {
+    label: 'Explore',
+    items: [
+      { label: 'Programs', path: '/programs' },
+      { label: 'Technical Training', path: '/programs/technical-training' },
+      { label: 'Internships', path: '/internships' },
+      { label: 'Aptitude & Employability', path: '/programs/aptitude-employability' },
+      { label: 'Our Trainers', path: '/trainers' },
+    ],
+  },
+  {
+    label: 'Partner',
+    items: [
+      { label: 'For Colleges', path: '/for-colleges' },
+      { label: 'For Companies', path: '/for-companies' },
+      { label: 'About Us', path: '/about' },
+      { label: 'FAQs', path: '/faq' },
+      { label: 'Contact Us', path: '/contact' },
+    ],
+  },
+  { label: 'Policies', items: policies.map((p) => ({ label: p.title, path: `/${p.slug}` })) },
 ];
-
-export const upcomingPages = {
-  privacy: { title: 'Privacy policy', summary: 'How we collect, use and protect your information. The full policy will be published soon.' },
-  terms: { title: 'Terms & conditions', summary: 'The terms of use for this website will be published soon.' },
-};

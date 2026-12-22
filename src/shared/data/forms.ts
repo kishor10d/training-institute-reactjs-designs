@@ -1,4 +1,4 @@
-import { programs } from './programs';
+import { pillars, publishedPrograms } from './programs';
 
 /**
  * Enquiry forms (frontend only for now): fields are validated in the browser, then the
@@ -20,21 +20,27 @@ export type FormSpec = { id: string; subject: string; submit: string; success: s
 
 const name: FieldSpec = { name: 'fullName', label: 'Full name', type: 'text', required: true, placeholder: 'Your full name', autoComplete: 'name' };
 const email: FieldSpec = { name: 'email', label: 'Email', type: 'email', required: true, placeholder: 'you@example.com', autoComplete: 'email' };
+const emailOptional: FieldSpec = { ...email, required: false };
 const phone: FieldSpec = { name: 'phone', label: 'Phone', type: 'tel', required: true, placeholder: '+91 98765 43210', autoComplete: 'tel' };
+const mobile: FieldSpec = { ...phone, label: 'Mobile' };
+const qualification: FieldSpec = { name: 'qualification', label: 'Current qualification', type: 'text', required: true, placeholder: 'e.g. B.E. Computer, 3rd year' };
+const mode: FieldSpec = { name: 'mode', label: 'Preferred mode', type: 'select', required: true, options: ['Online', 'Offline', 'Either'] };
+/** Areas of interest: the three pillars plus any published course. */
+export const interestOptions = [...pillars.map((p) => p.label), ...publishedPrograms.map((p) => p.name), 'Not sure yet'];
 const message = (label = 'Message', required = false): FieldSpec => ({ name: 'message', label, type: 'textarea', required, wide: true, placeholder: 'Anything you would like us to know…' });
 
 export const forms = {
-  counselling: {
-    id: 'counselling',
-    subject: 'Counselling request',
-    submit: 'Book free counselling',
-    success: 'Your email app should now be open with your request filled in — just press send and a counsellor will get back to you.',
+  /** Brief §3.13 student form: name, mobile/email, area of interest, qualification, preferred mode. */
+  student: {
+    id: 'student',
+    subject: 'Program enquiry',
+    submit: 'Send enquiry',
+    success: 'Your email app should now be open with your enquiry filled in — press send and we will get back to you.',
     fields: [
-      name, phone, email,
-      { name: 'program', label: 'Program of interest', type: 'select', required: true, options: [...programs.map((p) => p.name), 'Not sure yet — help me choose'] },
-      { name: 'status', label: 'I am a', type: 'select', required: true, options: ['Student (final year)', 'Student (other years)', 'Graduate', 'Working professional'] },
-      { name: 'mode', label: 'Preferred mode', type: 'select', options: ['Classroom', 'Live online', 'Either'] },
-      message(),
+      name, mobile, emailOptional,
+      { name: 'interest', label: 'Course or area of interest', type: 'select', required: true, options: interestOptions },
+      qualification, mode,
+      message('Anything else?'),
     ],
   },
   internship: {
@@ -43,24 +49,43 @@ export const forms = {
     submit: 'Apply for an internship',
     success: 'Your email app should now be open with your application filled in — attach your résumé and press send.',
     fields: [
-      name, phone, email,
-      { name: 'college', label: 'College', type: 'text', required: true, placeholder: 'College / university', autoComplete: 'organization' },
-      { name: 'track', label: 'Internship track', type: 'select', required: true, options: ['Full Stack', 'Data & AI', 'Cloud & DevOps', 'Design & Marketing'] },
+      name, mobile, emailOptional,
+      { name: 'college', label: 'College / institution', type: 'text', required: true, placeholder: 'College / university', autoComplete: 'organization' },
+      qualification,
+      { name: 'area', label: 'Area of interest', type: 'text', required: true, placeholder: 'e.g. Web development' },
+      mode,
       message('About you'),
     ],
   },
+  /** Brief §3.13 college form: institution, contact person/designation, department, contact details, requirement, timeline. */
   college: {
     id: 'college',
-    subject: 'College partnership enquiry',
-    submit: 'Request a meeting',
-    success: 'Your email app should now be open with your enquiry filled in — press send and our partnerships team will reach out.',
+    subject: 'Institutional partnership enquiry',
+    submit: 'Discuss Institutional Partnership',
+    success: 'Your email app should now be open with your enquiry filled in — press send and we will get in touch.',
     fields: [
-      name,
+      { name: 'institution', label: 'Institution', type: 'text', required: true, placeholder: 'College / university', autoComplete: 'organization' },
+      { ...name, label: 'Contact person' },
       { name: 'designation', label: 'Designation', type: 'text', required: true, placeholder: 'e.g. Training & Placement Officer' },
-      { name: 'college', label: 'College / university', type: 'text', required: true, autoComplete: 'organization' },
+      { name: 'department', label: 'Department', type: 'text', required: true, placeholder: 'e.g. Computer Engineering' },
       email, phone,
-      { name: 'interest', label: 'Interested in', type: 'select', required: true, options: ['Campus partnership (MOU)', 'Faculty development program', 'Centre of excellence', 'Value-added courses', 'Placement drive', 'Workshop / hackathon'] },
-      message(),
+      {
+        name: 'requirement',
+        label: 'Requirement',
+        type: 'select',
+        required: true,
+        options: [
+          'Campus-based technical training',
+          'Aptitude program',
+          'Soft skills & placement preparation',
+          'Internships & project-based learning',
+          'Faculty development / workshop',
+          'Industry engagement & recruitment support',
+          'Not sure yet — let us discuss',
+        ],
+      },
+      { name: 'timeline', label: 'Expected timeline', type: 'select', required: true, options: ['Within a month', '1–3 months', 'Next semester', 'Next academic year', 'Just exploring'] },
+      message('Details'),
     ],
   },
   hire: {
@@ -89,3 +114,4 @@ export const forms = {
     ],
   },
 } satisfies Record<string, FormSpec>;
+

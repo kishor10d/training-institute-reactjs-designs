@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import type { FormKit } from '@/shared/components/forms/kit';
-import { journey } from '@/shared/data/content';
+import { deliveryNote, deliveryProcess } from '@/shared/data/content';
 import { whatsappHref } from '@/shared/data/site';
 import { icons } from '@/shared/icons';
 import type { ButtonProps, DesignKit, PageHeroProps, Tokens } from '@/shared/kit';
@@ -169,20 +169,39 @@ export function SpaceHero({ crumbs, eyebrow, title, accent, intro, actions }: Pa
 }
 
 /**
- * "Flight plan": vertical timeline. The centre line fills as you scroll and each stage
- * lights up when the line reaches it. `light` = on a light page (Design C).
+ * Vertical timeline (brief §3.6 training delivery process by default). The centre line fills
+ * as you scroll and each step lights up when the line reaches it.
  */
-export function FlightPlan({ title, eyebrow = 'Flight plan', light = false }: { title?: ReactNode; eyebrow?: string; light?: boolean }) {
+export function FlightPlan({
+  title,
+  eyebrow = 'Training delivery process',
+  steps = deliveryProcess,
+  note = deliveryNote,
+  id,
+}: {
+  title?: ReactNode;
+  eyebrow?: string;
+  steps?: Array<{ title: string; text: string; icon: keyof typeof icons }>;
+  note?: string;
+  id?: string;
+}) {
   const [ref, p] = useScrollProgress<HTMLOListElement>(0.8, 0.35);
+  const journey = steps;
   const n = journey.length;
   return (
-    <section className={`relative overflow-hidden py-16 md:py-24 ${light ? 'bg-cn-deep text-white' : 'border-y border-white/10 bg-cn-deep text-white'}`}>
+    <section id={id} className="relative scroll-mt-24 overflow-hidden border-y border-white/10 bg-cn-deep py-16 text-white md:py-24">
       <div className="fx-stars absolute inset-0 opacity-60" aria-hidden />
       <div className="absolute left-1/2 top-0 h-[400px] w-[900px] -translate-x-1/2 rounded-full bg-cn-blue/20 blur-[140px]" aria-hidden />
       <div className="relative mx-auto max-w-5xl px-5 md:px-8">
         <Reveal className="text-center">
           <div className="text-xs font-bold uppercase tracking-[.24em] text-cn-amber">{eyebrow}</div>
-          <h2 className="mt-3 font-sora text-3xl font-bold tracking-tight md:text-5xl">{title ?? 'Five stages to lift-off.'}</h2>
+          <h2 className="mt-3 font-sora text-3xl font-bold tracking-tight md:text-5xl">
+            {title ?? (
+              <>
+                A Structured Approach to <span className="text-grad-sky">Measurable Learning.</span>
+              </>
+            )}
+          </h2>
         </Reveal>
         <ol ref={ref} className="relative mt-14 space-y-6 md:mt-16 md:space-y-0">
           {/* track + fill */}
@@ -208,14 +227,14 @@ export function FlightPlan({ title, eyebrow = 'Flight plan', light = false }: { 
                       : 'border-white/15 bg-cn-deep text-white/30'
                   }`}
                 >
-                  {last ? '★' : <Icon size={17} />}
+                  <Icon size={17} />
                 </span>
                 <div
                   className={`rounded-2xl border p-5 backdrop-blur transition-all duration-500 md:p-6 ${left ? 'md:col-start-1 md:text-right' : 'md:col-start-2'} ${
                     lit ? (last ? 'border-cn-amber/50 bg-cn-amber/10' : 'border-white/15 bg-white/[.06]') : 'border-white/5 bg-white/[.02] opacity-60'
                   }`}
                 >
-                  <b className={`text-xs uppercase tracking-[.2em] ${last ? 'text-cn-amber' : 'text-cn-sky'}`}>Stage 0{i + 1}</b>
+                  <b className={`text-xs uppercase tracking-[.2em] ${last ? 'text-cn-amber' : 'text-cn-sky'}`}>Step {i + 1}</b>
                   <h3 className="mt-1 font-sora text-xl font-semibold">{s.title}</h3>
                   <p className="mt-1 text-sm text-slate-300">{s.text}</p>
                 </div>
@@ -223,25 +242,35 @@ export function FlightPlan({ title, eyebrow = 'Flight plan', light = false }: { 
             );
           })}
         </ol>
+        {note && <p className="mt-10 text-center text-sm text-slate-400">{note}</p>}
       </div>
     </section>
   );
 }
 
 /** Sunrise over the planet's horizon. */
-export function Sunrise({ title, text }: { title?: ReactNode; text?: string }) {
+export function Sunrise({ title, text, children }: { title?: ReactNode; text?: string; children?: ReactNode }) {
   const to = useTo();
   return (
     <section className="relative overflow-hidden bg-cn-deep pt-20 text-white md:pt-24">
       <div className="fx-stars absolute inset-0 opacity-70" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-[420px] bg-gradient-to-t from-cn-orange/60 via-cn-orange/20 to-transparent" aria-hidden />
       <div className="absolute bottom-[-680px] left-1/2 h-[820px] w-[1700px] -translate-x-1/2 rounded-[100%] border-t-2 border-cn-amber/80 bg-cn-deep shadow-[0_-20px_80px_rgba(255,176,32,.35)]" aria-hidden />
-      <Reveal className="relative mx-auto max-w-4xl px-5 pb-48 text-center md:pb-60">
-        <h2 className="font-sora text-4xl font-extrabold tracking-tight md:text-7xl">{title ?? 'Ready for lift-off?'}</h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-slate-300">{text ?? 'Talk to a counsellor and map your path from campus to corporate — free, with no obligation.'}</p>
+      <Reveal className={`relative mx-auto px-5 pb-48 text-center md:pb-60 ${children ? "max-w-6xl" : "max-w-4xl"}`}>
+        <h2 className="font-sora text-[30px] font-extrabold tracking-tight min-[360px]:text-4xl md:text-6xl">
+          {title ?? (
+            <>
+              Take the Next Step with <span className="text-grad-sky">CampusNexus.</span>
+            </>
+          )}
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-slate-300">{text ?? 'Tell us what you are looking for — a program, an institutional partnership or an industry collaboration.'}</p>
+        {children ? (
+          <div className="mt-10 text-left">{children}</div>
+        ) : (
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <ButtonB href={to('/contact#counselling')} variant="onDark">
-            Book free counselling <ArrowRight size={16} />
+          <ButtonB href={to('/contact')} variant="onDark">
+            Enquire now <ArrowRight size={16} />
           </ButtonB>
           {whatsappHref ? (
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-semibold hover:bg-white/10">
@@ -253,13 +282,15 @@ export function Sunrise({ title, text }: { title?: ReactNode; text?: string }) {
             </ButtonB>
           )}
         </div>
+        )}
       </Reveal>
     </section>
   );
 }
 
-export const kitB: Omit<DesignKit, 'base'> = {
+export const kitB: DesignKit = {
   id: 'b',
+  base: '',
   dark: true,
   t: tokensB,
   form: formB,

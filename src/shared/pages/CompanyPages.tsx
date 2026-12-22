@@ -1,82 +1,111 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, BadgeCheck, Calendar, Clock, Eye, Search, Target } from 'lucide-react';
-import { about, faqs, getPost, posts } from '@/shared/data/content';
+import { ArrowRight, BadgeCheck, Calendar, Clock, Search } from 'lucide-react';
+import { about, credibility, faqs, getPost, posts } from '@/shared/data/content';
+import type { Policy } from '@/shared/data/nav';
 import { forms } from '@/shared/data/forms';
-import { site } from '@/shared/data/site';
+import { parent, site, statsAreReal } from '@/shared/data/site';
 import { useKit, useTo } from '@/shared/kit';
 import { Reveal } from '@/shared/motion';
-import { Container, FeatureGrid, Photo, SampleTag, Section, SectionHead } from '@/shared/sections/basics';
-import { AudienceCards, FaqList, Gallery, StatsRow } from '@/shared/sections/more';
+import { Container, Photo, SampleTag, Section, SectionHead } from '@/shared/sections/basics';
+import { FaqList, Gallery, StatsRow } from '@/shared/sections/more';
+import { ComingSoon, CredibilityThemes, EnquiryOptions, PillarCards, Tba, TrainerGrid } from '@/shared/sections/proof';
 import { ContactCard, FormSection } from './partials';
 
 export function AboutPage() {
-  const { PageHero, Button, t, CtaBand } = useKit();
+  const { PageHero, Button, t, Journey } = useKit();
   const to = useTo();
   return (
     <>
       <PageHero
-        crumbs={[{ label: 'About us' }]}
+        crumbs={[{ label: 'About Us' }]}
         eyebrow="About CampusNexus"
-        title="Bridging campus"
-        accent="and corporate."
+        title={about.title}
+        accent={about.accent}
         intro={about.lead}
-        actions={<Button href={to('/contact')}>Talk to us</Button>}
+        actions={
+          <>
+            <Button href={to('/programs')}>Explore Programs</Button>
+            <Button href={to('/contact')} variant="secondary">
+              Contact us
+            </Button>
+          </>
+        }
       />
       <Section>
-        <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <Container className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-start">
           <div>
-            <SectionHead eyebrow="Our story" title={about.title} />
-            <div className={`mt-6 space-y-4 text-lg ${t.body}`} data-stagger>
-              {about.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <div className="mt-6">
-              <SampleTag>Draft copy — to be confirmed</SampleTag>
-            </div>
+            <SectionHead eyebrow="Who we are" title={credibility.title} accent={credibility.accent} />
+            <Reveal>
+              <p className={`mt-6 text-lg ${t.body}`}>{about.text}</p>
+              <p className={`mt-4 text-lg ${t.body}`}>{credibility.text}</p>
+            </Reveal>
           </div>
-          <Reveal variant="right">
-            <Photo caption="The CampusNexus team" className="aspect-[4/3]" />
+          <Reveal variant="right" className={t.cardFeature}>
+            <div className={t.eyebrow}>A Venture of {parent.name}</div>
+            <p className={`mt-3 ${t.h3} !text-2xl`}>
+              {parent.name} — {parent.tagline}
+            </p>
+            <p className={`mt-3 ${t.body}`}>{parent.line}</p>
+            {parent.url && (
+              <a href={parent.url} target="_blank" rel="noopener noreferrer" className={`mt-5 inline-flex font-semibold ${t.link}`}>
+                Visit {parent.name} →
+              </a>
+            )}
           </Reveal>
         </Container>
       </Section>
       <Section tone="alt">
-        <Container className="grid gap-5 md:grid-cols-2">
-          <Reveal variant="left" className={`h-full ${t.cardFeature}`}>
-            <Target className="text-[#FF7A1A]" size={28} />
-            <div className={`mt-5 ${t.eyebrow}`}>Mission</div>
-            <p className={`mt-3 ${t.h3} !text-2xl !leading-snug`}>{about.mission}</p>
-          </Reveal>
-          <Reveal variant="right" className={`h-full ${t.card}`}>
-            <Eye className="text-[#22B8F0]" size={28} />
-            <div className={`mt-5 ${t.eyebrow}`}>Vision</div>
-            <p className={`mt-3 ${t.h3} !text-2xl !leading-snug`}>{about.vision}</p>
-          </Reveal>
-        </Container>
-      </Section>
-      <Section>
         <Container>
-          <SectionHead eyebrow="What we value" title="The principles behind" accent="every batch" center />
-          <div className="mt-12">
-            <FeatureGrid items={about.values} cols={4} />
+          <SectionHead eyebrow="What we focus on" title="Three pillars." accent="One career-focused mission." />
+          <div className="mt-10">
+            <CredibilityThemes />
+          </div>
+          <div className="mt-6">
+            <PillarCards />
           </div>
         </Container>
       </Section>
-      <Section tone="alt">
-        <Container>
-          <StatsRow />
-        </Container>
-      </Section>
+      <Journey />
       <Section>
         <Container>
-          <SectionHead eyebrow="One bridge · three journeys" title="Built for everyone" accent="on the path" center />
-          <div className="mt-12">
-            <AudienceCards />
+          <SectionHead eyebrow="CampusNexus in action" title="Our" accent="impact" />
+          <div className="mt-10">
+            {statsAreReal ? (
+              <StatsRow />
+            ) : (
+              <ComingSoon
+                icon="chart"
+                text="Verified figures will be published here, each backed by records and dated, along with institutional, training and student evidence:"
+                items={['Students trained', 'Colleges partnered', 'Projects completed', 'Internships facilitated', 'Program photographs', 'Letters of appreciation and case studies']}
+              />
+            )}
           </div>
         </Container>
       </Section>
-      <CtaBand />
+    </>
+  );
+}
+
+/** Brief §3.8: Our Trainers. */
+export function TrainersPage() {
+  const { PageHero, Button } = useKit();
+  const to = useTo();
+  return (
+    <>
+      <PageHero
+        crumbs={[{ label: 'Our Trainers' }]}
+        eyebrow="Our trainers"
+        title="Learn from Professionals Who Understand"
+        accent="Industry Expectations."
+        intro="Our trainers bring verified qualifications, industry experience and subject expertise to every session."
+        actions={<Button href={to('/contact')}>Ask about our trainers</Button>}
+      />
+      <Section>
+        <Container>
+          <TrainerGrid />
+        </Container>
+      </Section>
     </>
   );
 }
@@ -117,14 +146,11 @@ export function FaqPage() {
         eyebrow="FAQ"
         title="Questions,"
         accent="answered."
-        intro="Still unsure? A counsellor can help — it's free."
-        actions={<Button href={to('/contact#enquiry')}>Talk to a counsellor</Button>}
+        intro="Clear answers about our programs, assessments, certificates, internships and placement support."
+        actions={<Button href={to('/contact')}>Ask us a question</Button>}
       />
       <Section>
         <Container className="max-w-4xl space-y-12">
-          <div className="flex justify-end">
-            <SampleTag>Draft answers — to be confirmed</SampleTag>
-          </div>
           {faqs.map((g) => (
             <Reveal key={g.group}>
               <h2 className={`${t.h3} !text-2xl`}>{g.group}</h2>
@@ -271,30 +297,78 @@ export function ContactPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: 'Contact' }]}
+        crumbs={[{ label: 'Contact Us' }]}
         eyebrow="Contact us"
-        title="Let's map your path"
-        accent="from campus to corporate."
-        intro="Students, colleges and companies — tell us what you need and the right team will get back to you."
-        actions={<Button href="#enquiry">Send a message</Button>}
+        title="Take the Next Step with"
+        accent="CampusNexus."
+        intro="Students, colleges and companies: tell us what you need and the right person will get back to you."
+        actions={
+          <>
+            <Button href="#student">I'm a student</Button>
+            <Button href="#enquiry" variant="secondary">
+              General enquiry
+            </Button>
+          </>
+        }
       />
+      <Section className="!pb-0">
+        <Container>
+          <EnquiryOptions />
+        </Container>
+      </Section>
       <FormSection
+        id="student"
         tone="plain"
-        eyebrow="Send us a message"
-        title="How can we"
-        accent="help?"
-        spec={forms.contact}
+        eyebrow="For students"
+        title="Find the Right"
+        accent="Program for You."
+        intro="Share a few details and we will help you choose."
+        spec={forms.student}
         aside={
           <div className="space-y-5">
             <ContactCard />
-            <div className={t.cardFeature}>
-              <div className={t.h3}>Prefer a call?</div>
-              <p className={`mt-2 text-sm ${t.body}`}>Book a free counselling session and we'll call you at a time that suits you.</p>
+            <div className={t.card}>
+              <div className={t.h3}>Business hours</div>
+              <p className={`mt-2 text-sm ${t.body}`}>{site.hours || <Tba />}</p>
             </div>
           </div>
         }
       />
-      <FormSection id="counselling" eyebrow="Free counselling" title="Not sure which program" accent="fits you?" intro="Share a few details and a counsellor will call you." spec={forms.counselling} />
+      <FormSection id="enquiry" eyebrow="General enquiry" title="How can we" accent="help?" spec={forms.contact} />
+    </>
+  );
+}
+
+/** Brief §6 policy page: "coming soon" with the topics it will cover, until the approved text is added. */
+export function PolicyPage({ policy: p }: { policy: Policy }) {
+  const { PageHero, Button, t } = useKit();
+  const to = useTo();
+  return (
+    <>
+      <PageHero crumbs={[{ label: p.title }]} eyebrow="Policies" title={p.title} intro={p.summary} />
+      <Section>
+        <Container className="max-w-4xl">
+          {p.body?.length ? (
+            <div className={`space-y-5 text-lg ${t.body}`}>
+              {p.body.map((x) => (
+                <p key={x}>{x}</p>
+              ))}
+            </div>
+          ) : (
+            <ComingSoon
+              icon="shield"
+              title="Policy coming soon"
+              text="This policy is being finalised and will be published here. It will cover:"
+              items={p.covers}
+              action={
+                <Button href={to('/contact')} variant="secondary">
+                  Ask us a question
+                </Button>
+              }
+            />
+          )}
+        </Container>
+      </Section>
     </>
   );
 }

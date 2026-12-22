@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { audiences, lifeCategories, lifeGallery, stories, type LifeCategory } from '@/shared/data/content';
-import { partners, stats, statsAreReal } from '@/shared/data/site';
+import { partners, stats, statsAreReal, statsPeriod } from '@/shared/data/site';
 import { CountUp } from '@/shared/components/CountUp';
 import { icons } from '@/shared/icons';
 import { useKit, useTo } from '@/shared/kit';
@@ -39,10 +39,11 @@ export function AudienceCards() {
   );
 }
 
-/** Headline numbers. Shows "XX+" placeholders until real values are filled in. */
+/** Impact figures. Brief §4: hidden entirely until every figure is a real, recorded number. */
 export function StatsRow({ onDark: onDarkProp }: { onDark?: boolean }) {
   const { t, dark } = useKit();
   const onDark = onDarkProp ?? !!dark;
+  if (!statsAreReal) return null;
   return (
     <div>
       <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -55,7 +56,7 @@ export function StatsRow({ onDark: onDarkProp }: { onDark?: boolean }) {
           </Reveal>
         ))}
       </dl>
-      {!statsAreReal && <p className={`mt-4 text-center text-xs ${onDark ? 'text-white/40' : t.muted}`}>Figures to be supplied by CampusNexus</p>}
+      {statsPeriod && <p className={`mt-4 text-center text-xs ${onDark ? 'text-white/40' : t.muted}`}>{statsPeriod}</p>}
     </div>
   );
 }

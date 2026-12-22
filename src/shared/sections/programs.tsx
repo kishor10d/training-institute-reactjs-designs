@@ -2,11 +2,13 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ArrowRight, Clock, MonitorPlay, RotateCcw, Sparkles } from 'lucide-react';
 import { quiz } from '@/shared/data/content';
-import { programs, trackOf, tracks, type Program, type TrackId } from '@/shared/data/programs';
+import { features } from '@/shared/features';
+import { pillars, publishedPrograms as programs, trackOf, tracks, type Program, type TrackId } from '@/shared/data/programs';
 import { icons } from '@/shared/icons';
 import { useKit, useTo } from '@/shared/kit';
 import { delay, Reveal } from '@/shared/motion';
 import { SampleTag } from './basics';
+import { Tba } from './proof';
 
 export function ProgramCard({ p }: { p: Program }) {
   const { t } = useKit();
@@ -70,15 +72,17 @@ export function ProgramFinder({ limit, syncUrl = false }: { limit?: number; sync
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Program tracks">
-        {[{ id: 'all' as const, label: 'All' }, ...tracks].map((tr) => (
+        {[{ id: 'all' as const, label: 'All' }, ...tracks.filter((tr) => programs.some((p) => p.track === tr.id))].map((tr) => (
           <button key={tr.id} role="tab" aria-selected={active === tr.id} onClick={() => setActive(tr.id)} className={active === tr.id ? t.chipOn : t.chip}>
             {tr.label}
             <span className="ml-1.5 opacity-60">{tr.id === 'all' ? programs.length : programs.filter((p) => p.track === tr.id).length}</span>
           </button>
         ))}
-        <span className="ml-auto">
-          <SampleTag>Sample programs</SampleTag>
-        </span>
+        {features.samplePrograms && (
+          <span className="ml-auto">
+            <SampleTag>Sample programs</SampleTag>
+          </span>
+        )}
       </div>
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="tabpanel">
         {list.map((p, i) => (
@@ -173,3 +177,51 @@ export function Quiz({ onDark: onDarkProp }: { onDark?: boolean }) {
 
 /** Reveal wrapper kept here so pages can import program pieces from one place. */
 export { Reveal };
+
+/**
+ * Brief §3.7: courses grouped under the three pillars. Shows confirmed courses only;
+ * until a pillar has one, it says the course list is coming soon.
+ */
+export function CourseCatalogue() {
+  const { t } = useKit();
+  const to = useTo();
+  return (
+    <div className="grid gap-5 lg:grid-cols-3">
+      {pillars.map((pl, i) => {
+        const Icon = icons[pl.icon];
+        const list = programs.filter((p) => (p.pillar ?? 'technical') === pl.id);
+        return (
+          <Reveal key={pl.id} delay={i * 100} className={`flex flex-col ${t.card}`}>
+            <div className="flex items-center gap-3">
+              <span className={`grid h-11 w-11 shrink-0 place-items-center ${t.iconBadge}`}>
+                <Icon size={20} />
+              </span>
+              <h3 className={t.h3}>{pl.label}</h3>
+            </div>
+            {list.length ? (
+              <ul className={`mt-5 divide-y ${t.divider}`}>
+                {list.map((p) => (
+                  <li key={p.slug}>
+                    <Link to={to(`/programs/${p.slug}`)} className={`flex items-center justify-between gap-3 py-3 font-medium ${t.strong} hover:underline`}>
+                      {p.name} <ArrowRight size={15} className="shrink-0" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <>
+                <p className={`mt-4 text-sm ${t.body}`}>{pl.short}.</p>
+                <p className="mt-3 text-sm">
+                  <Tba>Course list coming soon. Enquire for current options.</Tba>
+                </p>
+              </>
+            )}
+            <Link to={to(pl.path)} className={`mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold ${t.link}`}>
+              About {pl.label} <ArrowRight size={14} />
+            </Link>
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+}

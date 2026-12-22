@@ -1,14 +1,8 @@
 # CampusNexus website
 
-*From Campus to Corporate.* A React + TypeScript site with **three designs** of the same content, for the client to choose from:
+*From Campus to Corporate.* The CampusNexus website, built to the client's **Website Developer Brief** in the **Design B ("Launchpad")** look the client chose. It is a React + TypeScript single-page app.
 
-| Design | URL | Look |
-| --- | --- | --- |
-| **A · Bright Bridge** | `/` | Light and airy. The logo's swoosh becomes the path from Campus to Corporate. |
-| **B · Launchpad** | `/design-b` | Dark navy space: an orbit hero, a "flight plan" timeline and a sunrise call-to-action. |
-| **C · Hybrid** | `/design-c` | A's light site with B's orbit hero, flight plan and starfield page headers. |
-
-Every page exists in all three designs. A floating **Design** switcher (bottom left) jumps between them on the same page.
+> **CampusNexus** is a professional technical training, internship and career development partner that connects campuses with corporate expectations. *A venture of Xcel Tech.*
 
 ## Run it
 
@@ -32,54 +26,94 @@ npm run preview    # serve the production build
 
 ## Pages
 
-Home · About · Programs (finder + 60-second quiz) · Program detail (`/programs/:slug`) · Internships · Placements · For colleges · Hire talent · Corporate training · Life at CampusNexus · FAQ · Verify certificate · Blog + article · Contact · Privacy/Terms ("coming soon") · 404.
+The main menu follows brief §2: Home · About Us · Programs · Internships · For Colleges · For Companies · Our Trainers · Contact Us.
 
-## Forms
+| URL | Page |
+| --- | --- |
+| `/` | Home, with the 14 sections of brief §9 in order |
+| `/about` | About CampusNexus, "A Venture of Xcel Tech", impact (coming soon) |
+| `/programs` | The three pillars and the course catalogue |
+| `/programs/technical-training`, `/programs/aptitude-employability` | Pillar pages (brief §3.4) |
+| `/programs/:slug` | A course page with every field from brief §3.7 (only for confirmed courses) |
+| `/internships` | The internships pillar, the application form and the Internship Policy topics |
+| `/for-colleges` | Institutional solutions, the 5-step delivery process and the partnership form |
+| `/for-companies` | Company page and hiring enquiry form |
+| `/trainers` | Our Trainers |
+| `/faq` | FAQs (brief §3.12) |
+| `/contact` | The three enquiry routes, the student form and a general form |
+| `/program-terms`, `/fee-refund-policy`, `/certificate-policy`, `/internship-policy`, `/placement-support-disclaimer`, `/privacy`, `/terms` | Policy pages (brief §6) |
 
-The forms are **frontend-only** for now: they validate the input, then open the visitor's email app with the details filled in, addressed to `site.email`. Forms: counselling, internship application, college partnership, hiring enquiry and contact. Their fields are in `src/shared/data/forms.ts`. To send them to a backend later, replace the `mailto:` step in `src/shared/components/forms/FormView.tsx`.
+Old addresses redirect: `/colleges` → `/for-colleges`, `/hire` → `/for-companies`, and `/design-b/...`, `/design-c/...` → the same page.
 
-## Content to replace before launch
+### Hidden pages
 
-All content lives in `src/shared/data/`. Anything marked **TO CONFIRM**, **SAMPLE** or **DRAFT** is a placeholder. Nothing on the site makes up real numbers, partners or student stories.
+These pages are kept in the code but switched off in `src/shared/features.ts`: Placements, Life at CampusNexus, Blog, Verify certificate, Corporate training and the quiz. While a flag is off, the page has no route and nothing links to it. Set the flag to `true` to bring it back.
+
+## "Coming soon" until the client supplies it
+
+Brief §4 and §10 say nothing may be invented. Every section below shows an honest "Coming soon" panel, listing what it will contain, until its data is filled in. Then it renders the real content automatically.
+
+| Section | Fill in | File |
+| --- | --- | --- |
+| Courses | `programs` (set `confirmed: true` on each real course) | `src/shared/data/programs.ts` |
+| Pillar details: curriculum, duration, mode, eligibility, outcomes | `pillars[].details` | `src/shared/data/programs.ts` |
+| Trainers (real photo, verified credentials, consent) | `trainers` | `src/shared/data/content.ts` |
+| Projects (mark each as sample or student work) | `projects` | `src/shared/data/content.ts` |
+| Partners (with permission, nature, year, completed or ongoing) | `partnerships` | `src/shared/data/content.ts` |
+| Testimonials (with consent) | `testimonials` | `src/shared/data/content.ts` |
+| Impact figures (shown only when **all** are real, with a period) | `stats`, `statsPeriod` | `src/shared/data/site.ts` |
+| Policy text | `policies[].body` | `src/shared/data/nav.ts` |
+
+The 8 sample courses stay hidden. To preview the course page layout, set `samplePrograms: true` in `features.ts`; it labels every course "Sample course — not yet confirmed".
+
+## Details to confirm (brief §10)
 
 | What | Where | Now |
 | --- | --- | --- |
-| Email for enquiries | `site.ts` → `email` | `info@campusnexus.in` (TO CONFIRM) |
-| Phone, WhatsApp | `site.ts` → `phone`, `whatsapp` | empty, so the links are hidden |
-| Centre address | `site.ts` → `address` | "Centre address will be published soon" |
-| Social links | `site.ts` → `socials` | empty, so they are hidden |
-| Headline figures | `site.ts` → `stats` (set `value`) | `XX,XXX+` placeholders |
-| Hiring partners | `site.ts` → `partners` | "Partner logo" placeholders |
-| Programs, durations, syllabus | `programs.ts` | 8 sample programs, duration "X months" |
-| Placement stories | `content.ts` → `stories` | 3 samples (need written consent) |
-| FAQ answers | `content.ts` → `faqs` | draft answers |
-| About copy, mission, vision | `content.ts` → `about` | draft |
-| Life photos | `content.ts` → `lifeGallery` + `public/life/` | "Photo coming soon" tiles |
-| Blog posts | `content.ts` → `posts` | 3 sample articles |
-| Privacy policy, terms | `nav.ts` → `upcomingPages` | "coming soon" pages |
-| Certificate verification | `VerifyPage` in `src/shared/pages/CompanyPages.tsx` | explains it is being set up, links an email |
+| Enquiry email | `site.ts` → `email` | `info@campusnexus.in` (TO CONFIRM) |
+| Phone, WhatsApp, address, business hours, social links | `site.ts` | empty, so they are hidden or shown as "to be announced" |
+| Live web address (for canonical URLs) | `site.ts` → `url` | empty |
+| Xcel Tech website link | `site.ts` → `parent.url` | empty, so the name is shown without a link |
+| FAQ answers (DRAFT; they say only what the brief states) | `content.ts` → `faqs` | to approve |
+| For Companies copy (kept from the first version) | `content.ts` → `hire` | to approve |
+
+## Forms
+
+The forms are **frontend-only** for now. They validate the input, then open the visitor's email app with the details filled in, addressed to `site.email`. Every form shows a privacy notice and asks for consent. A hidden honeypot field catches simple spam bots.
+
+| Form | Fields (brief §3.13) |
+| --- | --- |
+| Student | name, mobile, email (optional), course or area of interest, current qualification, preferred mode |
+| College | institution, contact person, designation, department, email, phone, requirement, expected timeline |
+| Internship | name, mobile, email (optional), college, qualification, area of interest, preferred mode |
+| Company | name, company, email, phone, need, roles |
+| General | name, email, phone, topic, message |
+
+The fields are defined in `src/shared/data/forms.ts`. To send forms to a backend later, replace the `mailto:` step in `src/shared/components/forms/FormView.tsx`.
 
 ## Going live
 
-1. Pick a design. To make B or C the main site, point the first `designRoutes('', …)` in `src/routes.tsx` at that design.
-2. Hide the switcher: `src/shared/features.ts` → `designSwitcher: false`.
-3. Allow search engines: remove the `robots` meta tag in `index.html` and the `Disallow: /` line in `public/robots.txt`.
+1. Fill in the details above and remove the samples.
+2. Allow search engines: remove the `robots` meta tag in `index.html` and the `Disallow: /` line in `public/robots.txt`.
+3. Set `site.url`. Then add a `sitemap.xml` and analytics (both deferred for now).
 4. Deploy. `vercel.json` (Vercel) and `public/_redirects` (Netlify) send every URL to the app.
 
 ## Code map
 
 ```
 src/
-  routes.tsx              all routes, created once per design
+  routes.tsx              all routes, redirects and hidden-page switches
+  site/                   the site frame and look: Shell, Header/Footer (chrome), kit.tsx (styles,
+                          button, page hero, delivery-process timeline, closing band), HomePage
   shared/
-    data/                 content (site, programs, content, nav, forms, designs)
-    kit/                  design kit: each design gives its tokens, buttons, page hero, journey, CTA
-    pages/                pages shared by all designs (they take on the active design's kit)
-    sections/             reusable sections (program finder, quiz, constellation, FAQ, gallery …)
-    components/           logo, SEO tags, design switcher, forms
-    motion/               scroll reveals, metallic text, starfield, orbit, draw-on-scroll paths
-  designs/
-    a/  b/  c/            each: Shell (header + footer), HomePage, kit
+    data/                 content: site, programs (pillars + courses), content, nav (menu + policies), forms
+    features.ts           switches for hidden pages and sample courses
+    kit/                  the kit context: pages read the site's styles and components from it
+    pages/                all inner pages
+    sections/             reusable sections: proof.tsx (trainers, projects, partners, testimonials,
+                          coming-soon), programs, FAQ, basics
+    components/           logo, SEO tags, forms
+    motion/               scroll reveals, starfield, draw-on-scroll paths (respects reduced motion)
 public/brand/             logo cut-outs (full / compact, light for dark backgrounds)
 branding/                 original logo + PNG exports
 ```

@@ -70,8 +70,8 @@ export type DesignKit = {
   form: FormKit;
   Button: ComponentType<ButtonProps>;
   PageHero: ComponentType<PageHeroProps>;
-  Journey: ComponentType<{ title?: ReactNode; eyebrow?: string }>;
-  CtaBand: ComponentType<{ title?: ReactNode; text?: string }>;
+  Journey: ComponentType<{ title?: ReactNode; eyebrow?: string; id?: string }>;
+  CtaBand: ComponentType<{ title?: ReactNode; text?: string; children?: ReactNode }>;
 };
 
 const KitContext = createContext<DesignKit | null>(null);

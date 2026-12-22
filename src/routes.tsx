@@ -1,16 +1,13 @@
-import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react';
+import { Suspense, useEffect, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation, useParams, type RouteObject } from 'react-router';
 import { Seo } from '@/shared/components/Seo';
-import { DesignSwitcher } from '@/shared/components/DesignSwitcher';
 import { about, colleges, corporateTraining, getPost, hire, internships, placements } from '@/shared/data/content';
-import { upcomingPages } from '@/shared/data/nav';
-import { getProgram } from '@/shared/data/programs';
-import { site } from '@/shared/data/site';
+import { policies } from '@/shared/data/nav';
+import { getPillar, getPublishedProgram } from '@/shared/data/programs';
+import { features } from '@/shared/features';
 import * as P from '@/shared/pages';
-import * as DesignA from '@/designs/a';
-
-/** What every design exports (src/designs/<id>/index.ts). */
-type DesignModule = { Shell: ComponentType<{ children: ReactNode }>; HomePage: ComponentType };
+import { Shell } from '@/site/Shell';
+import { HomePage } from '@/site/HomePage';
 
 const scrollBehavior = (): ScrollBehavior => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
@@ -22,8 +19,12 @@ function useHashScroll() {
   const { hash, pathname } = useLocation();
   useEffect(() => {
     if (!hash) return;
-    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }));
+    // after a short delay, so it wins over ScrollRestoration (which restores the last
+    // position when a page is reloaded)
+    const id = window.setTimeout(() => {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    }, 60);
+    return () => window.clearTimeout(id);
   }, [hash, pathname]);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -41,78 +42,88 @@ function useHashScroll() {
   }, []);
 }
 
+function Layout() {
+  useHashScroll();
+  return (
+    <Shell>
+      <Suspense fallback={<div className="min-h-[60vh]" />}>
+        <Outlet />
+      </Suspense>
+      {/* key by path: a fresh page load starts at the top; Back restores the position */}
+      <ScrollRestoration getKey={(loc) => loc.pathname} />
+    </Shell>
+  );
+}
+
 const page = (title: string | undefined, description: string | undefined, el: ReactNode) => (
   <>
     <Seo title={title} description={description} />
     {el}
   </>
 );
+const NotFound = () => page('Page not found', undefined, <P.NotFoundPage />);
 
-/** All routes of one design under `base` ('' = site root). B and C load on demand. */
-function designRoutes(base: string, source: DesignModule | (() => Promise<DesignModule>)): RouteObject {
-  const D: DesignModule =
-    typeof source !== 'function'
-      ? source
-      : {
-          Shell: lazy(() => source().then((m) => ({ default: m.Shell }))),
-          HomePage: lazy(() => source().then((m) => ({ default: m.HomePage }))),
-        };
-
-  function Layout() {
-    useHashScroll();
-    return (
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <D.Shell>
-          <Suspense fallback={<div className="min-h-[60vh]" />}>
-            <Outlet />
-          </Suspense>
-        </D.Shell>
-        <DesignSwitcher />
-        {/* key by path: a fresh page load starts at the top; Back restores the position */}
-        <ScrollRestoration getKey={(loc) => loc.pathname} />
-      </Suspense>
-    );
-  }
-  const NotFound = () => page('Page not found', undefined, <P.NotFoundPage />);
-  function ProgramRoute() {
-    const program = getProgram(useParams().slug ?? '');
-    return program ? page(program.name, program.summary, <P.ProgramPage program={program} />) : <NotFound />;
-  }
-  function PostRoute() {
-    const slug = useParams().slug ?? '';
-    const post = getPost(slug);
-    return post ? page(post.title, post.excerpt, <P.PostPage slug={slug} />) : <NotFound />;
-  }
-
-  return {
-    path: base || '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <><Seo title={`${site.name} — ${site.tagline}`} absoluteTitle /><D.HomePage /></> },
-      { path: 'about', element: page('About us', about.lead, <P.AboutPage />) },
-      { path: 'programs', element: page('Programs', 'Industry-designed programs with live projects, certificates and placement support.', <P.ProgramsPage />) },
-      { path: 'programs/:slug', element: <ProgramRoute /> },
-      { path: 'internships', element: page('Internships', internships.intro, <P.InternshipsPage />) },
-      { path: 'placements', element: page('Placements', placements.intro, <P.PlacementsPage />) },
-      { path: 'colleges', element: page('For colleges', colleges.intro, <P.CollegesPage />) },
-      { path: 'hire', element: page('Hire talent', hire.intro, <P.HirePage />) },
-      { path: 'corporate-training', element: page('Corporate training', corporateTraining.intro, <P.CorporateTrainingPage />) },
-      { path: 'life', element: page('Life at CampusNexus', undefined, <P.LifePage />) },
-      { path: 'faq', element: page('FAQ', undefined, <P.FaqPage />) },
-      { path: 'verify', element: page('Verify certificate', undefined, <P.VerifyPage />) },
-      { path: 'blog', element: page('Blog', undefined, <P.BlogPage />) },
-      { path: 'blog/:slug', element: <PostRoute /> },
-      { path: 'contact', element: page('Contact us', undefined, <P.ContactPage />) },
-      { path: 'privacy', element: page(upcomingPages.privacy.title, upcomingPages.privacy.summary, <P.ComingSoonPage {...upcomingPages.privacy} />) },
-      { path: 'terms', element: page(upcomingPages.terms.title, upcomingPages.terms.summary, <P.ComingSoonPage {...upcomingPages.terms} />) },
-      { path: '*', element: <NotFound /> },
-    ],
-  };
+function ProgramRoute() {
+  const program = getPublishedProgram(useParams().slug ?? '');
+  return program ? page(program.name, program.summary, <P.ProgramPage program={program} />) : <NotFound />;
+}
+function PostRoute() {
+  const slug = useParams().slug ?? '';
+  const post = getPost(slug);
+  return post ? page(post.title, post.excerpt, <P.PostPage slug={slug} />) : <NotFound />;
+}
+/** Old design-review links (/design-b/…, /design-c/…) → the same page on the live site. */
+function DropDesignPrefix() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`${pathname.replace(/^\/design-[abc]/, '') || '/'}${search}${hash}`} replace />;
 }
 
+/** Pages kept in the code but hidden by a flag in src/shared/features.ts. */
+const optional = (on: boolean, routes: RouteObject[]) => (on ? routes : []);
+
+const tech = getPillar('technical');
+const aptitude = getPillar('aptitude');
+
 export const router = createBrowserRouter([
-  designRoutes('', DesignA),
-  designRoutes('/design-b', () => import('@/designs/b')),
-  designRoutes('/design-c', () => import('@/designs/c')),
-  { path: '/home', element: <Navigate to="/" replace /> },
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <><Seo /><HomePage /></> },
+      { path: 'about', element: page('About Us', about.lead, <P.AboutPage />) },
+      { path: 'programs', element: page('Programs', 'Technical training, internships and aptitude & employability training.', <P.ProgramsPage />) },
+      { path: 'programs/technical-training', element: page(tech.label, tech.text, <P.TechnicalTrainingPage />) },
+      { path: 'programs/aptitude-employability', element: page(aptitude.label, aptitude.text, <P.AptitudePage />) },
+      { path: 'programs/:slug', element: <ProgramRoute /> },
+      { path: 'internships', element: page('Internships', internships.intro, <P.InternshipsPage />) },
+      { path: 'for-colleges', element: page('For Colleges', colleges.intro, <P.CollegesPage />) },
+      { path: 'for-companies', element: page('For Companies', hire.intro, <P.HirePage />) },
+      { path: 'trainers', element: page('Our Trainers', 'Learn from professionals who understand industry expectations.', <P.TrainersPage />) },
+      { path: 'faq', element: page('FAQs', 'Answers about programs, assessments, certificates, internships and placement support.', <P.FaqPage />) },
+      { path: 'contact', element: page('Contact Us', 'Enquire about a program, an institutional partnership or an industry collaboration.', <P.ContactPage />) },
+      ...policies.map((p) => ({ path: p.slug, element: page(p.title, p.summary, <P.PolicyPage policy={p} />) })),
+
+      // hidden pages (see features.ts)
+      ...optional(features.placementsPage, [{ path: 'placements', element: page('Placement support', placements.intro, <P.PlacementsPage />) }]),
+      ...optional(features.lifePage, [{ path: 'life', element: page('Life at CampusNexus', undefined, <P.LifePage />) }]),
+      ...optional(features.blog, [
+        { path: 'blog', element: page('Blog', undefined, <P.BlogPage />) },
+        { path: 'blog/:slug', element: <PostRoute /> },
+      ]),
+      ...optional(features.verifyCertificate, [{ path: 'verify', element: page('Verify certificate', undefined, <P.VerifyPage />) }]),
+      ...optional(features.corporateTrainingPage, [{ path: 'corporate-training', element: page('Corporate training', corporateTraining.intro, <P.CorporateTrainingPage />) }]),
+
+      // old addresses
+      { path: 'colleges', element: <Navigate to="/for-colleges" replace /> },
+      { path: 'hire', element: <Navigate to="/for-companies" replace /> },
+      { path: 'home', element: <Navigate to="/" replace /> },
+      { path: 'design-a/*', element: <DropDesignPrefix /> },
+      { path: 'design-b/*', element: <DropDesignPrefix /> },
+      { path: 'design-c/*', element: <DropDesignPrefix /> },
+      { path: 'design-b', element: <Navigate to="/" replace /> },
+      { path: 'design-c', element: <Navigate to="/" replace /> },
+
+      { path: '*', element: <NotFound /> },
+    ],
+  },
 ]);
